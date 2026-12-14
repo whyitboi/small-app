@@ -4,6 +4,6 @@ export const pool = new Pool({
   host: "localhost",
   user: "whyitboi",
   database: "top_users",
-  password: "pas@2023E",
+  password: process.env.DB_PASSWORD,
   port: 5432,
 });

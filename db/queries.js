@@ -5,8 +5,6 @@ export async function getAllUsernames() {
   return rows;
 }
 
-export async function insertUsernames() {
+export async function insertUsernames(username) {
   await pool.query("INSERT INTO usernames (username) VALUES ($1)", [username]);
 }
-
-//export { getAllUsernames, insertUsernames };

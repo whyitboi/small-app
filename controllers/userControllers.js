@@ -25,17 +25,17 @@ export const postNewUsername = [
   validateUsername,
   async (req, res) => {
     const errors = validationResult(req);
-    //const {username } = req.body.userName
+    console.log(req.body.userName);
 
     if (!errors.isEmpty()) {
       return res.status(400).render("new", {
         title: "New Username",
         errors: errors.array(),
-        username: req.body.userName,
+        userName: req.body,
       });
     }
-    const { username } = matchedData(req);
-    await db.insertUsernames(username);
+    const { userName } = matchedData(req);
+    await db.insertUsernames(userName);
     res.redirect("/");
   },
 ];

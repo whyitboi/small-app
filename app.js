@@ -3,7 +3,7 @@ import { router } from "./route/router.js";
 import path from "node:path";
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 
 app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
