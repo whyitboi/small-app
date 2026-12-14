@@ -1,5 +1,5 @@
 import { Router } from "express";
-import * as userController from "./controllers/userControllers.js";
+import * as userController from "../controllers/userControllers.js";
 
 export const router = Router();
 
