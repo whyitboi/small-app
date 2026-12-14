@@ -1,1 +1,1 @@
-postgresql://${{PGUSER}}:${{PGPASSWORD}}@${{RAILWAY_TCP_PROXY_DOMAIN}}:${{RAILWAY_TCP_PROXY_PORT}}/${{PGDATABASE}}
+postgresql://postgres:ercYJkQHZeUaMeeJliUXXezKnntUROTD@centerbeam.proxy.rlwy.net:41568/railway
