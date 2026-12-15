@@ -39,3 +39,9 @@ export const postNewUsername = [
     res.redirect("/");
   },
 ];
+
+export const posttUsernameBySearchString = async (req, res) => {
+  const query = (req.body.search ?? "").toLowerCase();
+  const usernames = await db.searchUsernames(query);
+  res.render("index", { title: "Search usernames", usernames });
+};

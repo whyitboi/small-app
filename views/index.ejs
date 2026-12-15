@@ -7,6 +7,14 @@
   </head>
   <body>
     <h1><%= title%></h1>
+    <search>
+      <form method="get" action="/">
+         <label for="search">
+            <input type="search" id="search" name="search" placeholder="Search" />
+          </label>
+      </form>     
+    </search>
+    
     <ul>
       <% usernames.forEach((user) => {%>
         <li><%= user.username %></li>
