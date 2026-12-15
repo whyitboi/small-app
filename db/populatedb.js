@@ -18,6 +18,7 @@ async function main() {
   console.log("seeding...");
   const client = new Client({
     connectionString: process.argv[2] ?? process.env.DATABASE_URL,
+    //connectionString:`postgresql://whyitboi:${encodeURIComponent(PWD)}@localhost:5432/top_users`
   });
   await client.connect();
   await client.query(SQL);

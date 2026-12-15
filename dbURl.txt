@@ -1,1 +1,0 @@
-postgresql://postgres:ercYJkQHZeUaMeeJliUXXezKnntUROTD@centerbeam.proxy.rlwy.net:41568/railway

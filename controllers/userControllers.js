@@ -25,7 +25,7 @@ export const postNewUsername = [
   validateUsername,
   async (req, res) => {
     const errors = validationResult(req);
-    console.log(req.body.userName);
+    // console.log(req.body.userName);
 
     if (!errors.isEmpty()) {
       return res.status(400).render("new", {
