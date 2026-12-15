@@ -10,8 +10,9 @@ export async function insertUsernames(username) {
 }
 
 export async function searchUsernames(query) {
-  const allUsers = await getAllUsernames();
-  allUsers.find((user) => {
-    return user.username.includes(query);
-  });
+  const { rows } = await pool.query(
+    "SELECT * FROM usernames WHERE username ILIKE $1",
+    [`%${query}%`],
+  );
+  return rows;
 }
