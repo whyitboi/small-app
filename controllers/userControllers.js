@@ -48,8 +48,8 @@ export const getDelete = (req, res) => {
 };
 export const postDelete = async (req, res) => {
   //db.query here
-  if (req.body.delete.yes) {
+  if (req.body.delete === "true") {
     await db.deletAllUsernames();
-    res.redirect("/");
   }
+  res.redirect("/");
 };

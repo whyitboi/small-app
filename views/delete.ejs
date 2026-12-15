@@ -3,15 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title><%= title %></title>
   </head>
   <body>
-    <form method="post" action="delete.ejs">
+    <h1><%= title %></h1>
+    <form method="post" action="/delete">
       Delete all usernames ?
       <label for="yes">
-        Yes <input type="radio" id="yes" name="delete" />
+        Yes <input type="radio" id="yes" name="delete" value="true" required />
       </label>
-      <label for="no"> No <input type="radio" id="no" name="delete" /> </label>
+      <label for="no">
+        No <input type="radio" id="no" name="delete" value="false" />
+      </label>
       <button type="submit">Submit</button>
     </form>
   </body>

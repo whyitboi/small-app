@@ -18,5 +18,5 @@ export async function searchUsernames(query) {
 }
 
 export async function deletAllUsernames() {
-  await pool.query("DELETE * FROM usernames");
+  await pool.query("DELETE FROM usernames");
 }
