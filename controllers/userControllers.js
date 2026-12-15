@@ -11,8 +11,12 @@ const validateUsername = [
     .isLength({ min: 3, max: 10 })
     .withMessage(`Username must be at least 3 or at most 10 characters`),
 ];
+//Allows the controller decide what path to use
 export const getUsername = async (req, res) => {
-  const usernames = await db.getAllUsernames();
+  const searchQuery = req.query.search?.trim();
+  const usernames = searchQuery
+    ? await db.searchUsernames(searchQuery)
+    : await db.getAllUsernames();
   // console.log(`Usernames:`, usernames);
   res.render("index", { title: "Usernames", usernames: usernames });
 };
@@ -31,7 +35,7 @@ export const postNewUsername = [
       return res.status(400).render("new", {
         title: "New Username",
         errors: errors.array(),
-        userName: req.body,
+        userName: req.body.userName,
       });
     }
     const { userName } = matchedData(req);
@@ -39,9 +43,13 @@ export const postNewUsername = [
     res.redirect("/");
   },
 ];
-
-export const posttUsernameBySearchString = async (req, res) => {
-  const query = (req.body.search ?? "").toLowerCase();
-  const usernames = await db.searchUsernames(query);
-  res.render("index", { title: "Search usernames", usernames });
+export const getDelete = (req, res) => {
+  res.render("delete", { title: "Delete usernames" });
+};
+export const postDelete = async (req, res) => {
+  //db.query here
+  if (req.body.delete.yes) {
+    await db.deletAllUsernames();
+    res.redirect("/");
+  }
 };
